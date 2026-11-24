@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -u
+fail=0
+err() { echo "$1: $2"; fail=1; }
+for dir in skills/*/; do
+	name=$(basename "$dir")
+	file="$dir/SKILL.md"
+	[ -f "$file" ] || { err "$name" "missing SKILL.md"; continue; }
+	[ "$(head -n1 "$file")" = "---" ] || err "$name" "frontmatter must start on line 1"
+	front=$(awk 'NR>1 && /^---$/ {exit} NR>1' "$file")
+	fname=$(sed -n 's/^name: *//p' <<<"$front")
+	desc=$(sed -n 's/^description: *//p' <<<"$front")
+	[ "$fname" = "$name" ] || err "$name" "name '$fname' does not match the folder"
+	[[ "$fname" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] && [ ${#fname} -le 64 ] || err "$name" "name must be 1-64 of a-z, 0-9 and single hyphens"
+	[ -n "$desc" ] && [ ${#desc} -le 1024 ] || err "$name" "description must be 1-1024 characters, it is ${#desc}"
+	lines=$(wc -l <"$file")
+	[ "$lines" -lt 500 ] || err "$name" "SKILL.md has $lines lines, keep it under 500"
+	grep -n '—' "$file" | sed "s|^|$name: em dash on line |" | grep . && fail=1
+	for link in $(grep -o '](references/[^)]*)' "$file" | sed 's/^](//; s/)$//'); do
+		[ -f "$dir/$link" ] || err "$name" "broken link $link"
+	done
+done
+[ $fail -eq 0 ] && echo "ok: $(ls -d skills/*/ | wc -l) skills"
+exit $fail
