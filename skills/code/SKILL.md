@@ -8,7 +8,7 @@ description: xonecas's engineering rules for code in any language. Use when you 
 > Bugs, cyclomatic complexity, time complexity, and memory complexity all grow with the number of lines of code.
 > Less code, less complexity, fewer bugs.
 
-The repo's `AGENTS.md` or `CLAUDE.md` wins where it differs from this skill. For per-language habits, read [references/languages.md](references/languages.md).
+The repo's `AGENTS.md` or `CLAUDE.md` wins where it differs from this skill, except on comments, which have no exceptions. For per-language habits, read [references/languages.md](references/languages.md).
 
 ## Build only what is needed
 
@@ -29,7 +29,12 @@ The repo's `AGENTS.md` or `CLAUDE.md` wins where it differs from this skill. For
 
 ## Write no comments
 
-Don't write comments. Make the names and the structure carry the meaning. If code needs a comment to be understood, rename or restructure it. When you touch a file that has comments narrating what the code does, remove them.
+No comments, ever. Comments drift from the code they describe, and nobody maintains them.
+
+- This covers code, doc comments, file headers, scripts, Makefiles, and config files.
+- Make names and structure carry the meaning. If code needs a comment to be understood, rename it or restructure it.
+- The reason for a decision goes in the commit message or a decision record in `docs/`, never in the code.
+- When you touch a file that has comments, remove them.
 
 ## Treat dependencies as a cost
 

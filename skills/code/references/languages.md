@@ -4,7 +4,7 @@ These habits come from the user's own repos. Follow the repo where it differs.
 
 ## Rust
 
-- Use a Cargo workspace with `crates/<name>`, edition 2024, and shared `[workspace.dependencies]`.
+- Use a Cargo workspace with `crates/<name>`, the latest edition, and shared `[workspace.dependencies]`.
 - Pin the toolchain in `rust-toolchain.toml` with `profile = "minimal"` and the `rustfmt` and `clippy` components.
 - Return `Result<T, String>`, or a small hand-written error type. Don't use `anyhow` or `thiserror`.
 - Prefer plain structs and free functions. Use traits and generics only where two implementations exist today.
@@ -38,7 +38,7 @@ These habits come from the user's own repos. Follow the repo where it differs.
 ## TypeScript
 
 - Use a strict `tsconfig`: `strict`, `verbatimModuleSyntax`, `erasableSyntaxOnly`, and `.ts` extensions in imports.
-- For frontends, use Vite and Tailwind 4. React is optional. Plain TypeScript is fine for a small UI.
+- For frontends, use Vite and Tailwind. React is optional. Plain TypeScript is fine for a small UI.
 - No state library and no router until the app proves it needs one.
 - TUIs have no framework: raw terminal handling, a hand-written editor, and incremental repaint.
 - Use `oxlint` and `oxfmt` where the repo has a lint step, and `tsc --noEmit` as the type gate.
@@ -53,7 +53,7 @@ These habits come from the user's own repos. Follow the repo where it differs.
 
 - Use Python for verification and generators, and bash for glue. Put them in `scripts/` or `tools/`.
 - Run Python tools with `uv` where a project uses it.
-- Give a verification script a docstring that says what it walks, and exit 1 on a failed check.
+- Make a verification script print each check it runs, and exit 1 on a failed check.
 
 ## Godot
 

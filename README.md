@@ -8,9 +8,7 @@ How I work, written down for coding agents. Agent skills that follow the [Agent 
 | [verification](skills/verification/SKILL.md) | Before calling anything done: the real binary, the real provider, a real window |
 | [code](skills/code/SKILL.md) | Writing or reviewing code: less code, one concern per file, config first, no comments |
 | [design](skills/design/SKILL.md) | Any UI: developer tools, TUIs, web apps, games, and how to propose a direction |
-| [prose](skills/prose/SKILL.md) | Anything a person reads: READMEs, docs, tickets, commits, replies, UI strings |
-| [technical-writing](skills/technical-writing/SKILL.md) | The sentence and structure rules that prose builds on |
-| [unslop](skills/unslop/SKILL.md) | The catalog of AI tells to cut from any text |
+| [prose](skills/prose/SKILL.md) | Anything a person reads: the voice, the sentence rules, the tells to cut, and the formats for READMEs, commits, tickets, and replies |
 | [new-project](skills/new-project/SKILL.md) | Bootstrapping a repo: vision doc, AGENTS.md, decision records, verify scripts |
 | [coding-agents](skills/coding-agents/SKILL.md) | Building agent loops, providers, tools, sessions, and their front ends |
 
@@ -24,7 +22,7 @@ ln -s "$PWD"/skills/* ~/.claude/skills/
 ln -s "$PWD"/skills/* ~/.agents/skills/
 ```
 
-Edits apply live. `ln` refuses a skill that already exists, such as `technical-writing` and `unslop`, so remove the old copy first.
+Edits apply live. `prose` replaces `technical-writing` and `unslop`, so remove those from `~/.claude/skills` first.
 
 ## Maintain
 

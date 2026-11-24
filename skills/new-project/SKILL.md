@@ -11,11 +11,15 @@ A project starts with the user's vision doc, and grows one verified step at a ti
 
 The user writes `<project>.md`, as in `cast.md`, `shoot.md`, or `minimal-termite.md`. It says what the thing is, how it should feel, the invariants, the tech, and references to other tools. It is the source of truth, and agents never edit it.
 
-If the user asks for a longer design, write `DESIGN.md` or `SPEC.md` beside the vision doc. Every change to the design needs the user's decision. Once code exists, the code is the source of truth for behaviour, and the design doc stays short.
+If the user asks for a longer design, write `DESIGN.md` or `SPEC.md` beside the vision doc, from the user's words only, one question at a time. Every change to the design needs the user's decision.
+
+The chain of truth is the user, then the design doc, then the vision doc, then the code. Keep it to one chain. A second design doc that agents wrote is drift, and it goes.
+
+Spikes come early and teach what the API needs. Keep them while they help, but they never overrule the vision doc.
 
 ## AGENTS.md stays short
 
-Write `AGENTS.md`, and make `CLAUDE.md` a symlink to it, or the reverse. Every line costs context in every session. "If a fact can be learned by reading the code, it does not belong here."
+Write `AGENTS.md`, and make `CLAUDE.md` a symlink to it, or the reverse. Often one or two lines are enough: the vision doc is the source of truth, and here is how to build and verify. Every line costs context in every session. "If a fact can be learned by reading the code, it does not belong here."
 
 ```markdown
 # <project>
@@ -70,6 +74,8 @@ Measure before you decide, and put the measurement in Context. For example: "`ss
 - If the project uses tickets, keep them in `tickets/` as Markdown, worked with the `rats` skill.
 - Add a secrets hook that refuses commits containing keys, and set `git config core.hooksPath scripts/hooks`.
 - Run `git init` with no remote. The user adds one when the project is ready.
+- The README says how to build, how to run, and the URL to open. Nothing more until there is a product to describe.
+- Clone, build, install. A new user runs one command for each, with nothing to fix by hand.
 
 ## Port before you write
 

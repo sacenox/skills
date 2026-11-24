@@ -12,7 +12,7 @@ A subagent's claim is not verified either. Subagents can do the bulk of the work
 ## Use the real thing
 
 - The real binary, from a release build. A change isn't ready until it works in a release build.
-- The real provider, with real requests. Use the cheapest model that exercises the path. Today that is `opencode-go/deepseek-v4.1-flash` through `$OPENCODE_API_KEY`.
+- The real provider, with real requests. Use the cheapest fast model that exercises the path, a flash-tier model such as `opencode-go/deepseek-v4.1-flash` in late 2026.
 - Real data at real volume, such as a real session with 100,000 events. Synthetic events don't count.
 - A real window for anything interactive.
 
@@ -46,6 +46,16 @@ For a kitty check:
 - If a check needs the user's login, as the `claude` binary does, run it in a throwaway project folder. Delete its transcripts afterwards.
 - The user must be able to see a check you start, and to stop it. If they ask you to stop, stop at once.
 
+## Walk it as a new user
+
+Before you hand a change over, give the product a fresh start, as if the user had just installed it. Wipe the throwaway state, launch it, and walk the first run with no prior setup. Then walk the paths the change touched, and push on their edge cases.
+
+After a long or real run, read its logs. Look for errors and retries the user never saw, and report them.
+
+## Fix the environment first
+
+Unverified work is usually a symptom of the environment. If you can't see or drive what you built, such as visual work with no desktop or a browser that can't open, fix the environment before you claim anything. Don't fall back to a check that proves less.
+
 ## Measure
 
 Performance is a feature, so measure it from the first commit. Report real numbers: time to first token, startup time, memory, frame time, and the event count you tested with. "Fast" is not a number.
@@ -55,6 +65,8 @@ Performance is a feature, so measure it from the first commit. Report real numbe
 When you check the same thing twice, save the check as a script in the repo's `scripts/` or `tools/` folder, so the next check is one command. A script tests only our product. It never starts a coding agent, and it never tests someone else's app.
 
 `scripts/verify`, or the repo's equivalent, runs the format, lint, and test gates, with warnings as errors. Run it on every change. It is the floor, not the proof.
+
+Keep tests and scripts fast. When a check is slow, a manual walk in the product is better than waiting on it.
 
 ## Report the check
 
