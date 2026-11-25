@@ -10,6 +10,7 @@ for dir in skills/*/; do
 	front=$(awk 'NR>1 && /^---$/ {exit} NR>1' "$file")
 	fname=$(sed -n 's/^name: *//p' <<<"$front")
 	desc=$(sed -n 's/^description: *//p' <<<"$front")
+	python3 -I -c "import sys, yaml; yaml.safe_load(sys.stdin)" <<<"$front" 2>/dev/null || err "$name" "frontmatter is not valid YAML"
 	[ "$fname" = "$name" ] || err "$name" "name '$fname' does not match the folder"
 	[[ "$fname" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] && [ ${#fname} -le 64 ] || err "$name" "name must be 1-64 of a-z, 0-9 and single hyphens"
 	[ -n "$desc" ] && [ ${#desc} -le 1024 ] || err "$name" "description must be 1-1024 characters, it is ${#desc}"

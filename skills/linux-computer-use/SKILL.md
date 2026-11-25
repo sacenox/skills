@@ -1,6 +1,6 @@
 ---
 name: linux-computer-use
-description: Interact with a Linux desktop as a user would, on KDE Plasma under Wayland or XFCE under X11. Use it to test and verify GUIs and TUIs in a real window: find and focus windows, press keys, click, take screenshots, drive kitty, and measure sound.
+description: Interact with a Linux desktop as a user would, on KDE Plasma under Wayland or XFCE under X11. Use it to test and verify GUIs and TUIs in a real window, and to find and focus windows, press keys, click, take screenshots, drive kitty, and measure sound.
 ---
 
 # Control a Linux desktop
