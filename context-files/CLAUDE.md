@@ -13,7 +13,15 @@
 - Never create anything on Anthropic's hosted services (claude.ai Artifacts, Claude Docs, or any other hosted page or document). Make previews, docs, and pages as local files, in the repo when they belong to the project.
 - Don't spam git commits or PR, encapsulate commits around logical groupings of work, coalesce and group similar changes into one commit instead of many.
 - Before committing your work, ensure runtime and formal verification was performed and passed. Do not commit incomplete or unfinished work.
-- For verifying your work in a browser, use a real desktop browser or `agent-browser` with your shell tool.
+- For verifying your work in a browser, use a real desktop browser or `agent-browser` (and it's skill) with your shell tool.
+
+## Skills
+
+- Always read **working-agreement** at the start of a task.
+- Always use **show-me** over prose when applicable.
+- Read **prose** before you reply to the user or write anything a person reads.
+- Read **code** before coding or other dev work.
+- Read **design** before creating UIs, other interfaces, and any visuals.
 
 ## Blocked tool calls
 
