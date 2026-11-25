@@ -11,6 +11,7 @@ How I work, written down for coding agents. Agent skills that follow the [Agent 
 | [prose](skills/prose/SKILL.md) | Anything a person reads: the voice, the sentence rules, the tells to cut, and the formats for READMEs, commits, tickets, and replies |
 | [linux-computer-use](skills/linux-computer-use/SKILL.md) | Driving a real desktop window on KDE Wayland or XFCE X11: keys, clicks, screenshots, kitty, sound |
 | [cast](skills/cast/SKILL.md) | `/cast <prompt>`: plan the prompt as a workflow, review it in a local page, run it with subagents |
+| [openrouter](skills/openrouter/SKILL.md) | Images, image edits, and one-shot prompts to other model families through OpenRouter |
 
 ## Install
 
