@@ -13,15 +13,32 @@ How I work, written down for coding agents. Agent skills that follow the [Agent 
 
 ## Install
 
-Link the skills into Claude Code, and into `~/.agents/skills` for other agents:
+Link the skills into Claude Code, and into `~/.agents/skills` for other agents, then link my global `CLAUDE.md`:
 
 ```sh
 mkdir -p ~/.claude/skills ~/.agents/skills
 ln -s "$PWD"/skills/* ~/.claude/skills/
 ln -s "$PWD"/skills/* ~/.agents/skills/
+ln -s "$PWD"/context-files/CLAUDE.md ~/.claude/CLAUDE.md
 ```
 
 Edits apply live. `prose` replaces `technical-writing` and `unslop`, so remove those from `~/.claude/skills` first.
+
+## From skills.sh
+
+Skills I use from other authors, installed with the [skills](https://skills.sh) CLI:
+
+| Skill | Source | Use it when |
+| --- | --- | --- |
+| show-me | [humanlayer/skills](https://github.com/humanlayer/skills) | Explaining a topic with diagrams, code-shape sketches, and small HTML pages |
+| agent-browser | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Driving a real Chrome from the shell: open pages, click, fill forms, take screenshots |
+
+```sh
+npx skills add humanlayer/skills --skill show-me -g
+npx skills add vercel-labs/agent-browser -g
+```
+
+Add a row and a line here when I start using another one.
 
 ## Maintain
 
