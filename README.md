@@ -9,8 +9,7 @@ How I work, written down for coding agents. Agent skills that follow the [Agent 
 | [code](skills/code/SKILL.md) | Writing or reviewing code: less code, one concern per file, config first, no comments |
 | [design](skills/design/SKILL.md) | Any UI: developer tools, TUIs, web apps, games, and how to propose a direction |
 | [prose](skills/prose/SKILL.md) | Anything a person reads: the voice, the sentence rules, the tells to cut, and the formats for READMEs, commits, tickets, and replies |
-| [new-project](skills/new-project/SKILL.md) | Bootstrapping a repo: vision doc, AGENTS.md, decision records, verify scripts |
-| [coding-agents](skills/coding-agents/SKILL.md) | Building agent loops, providers, tools, sessions, and their front ends |
+| [linux-computer-use](skills/linux-computer-use/SKILL.md) | Driving a real desktop window on KDE Wayland or XFCE X11: keys, clicks, screenshots, kitty, sound |
 
 ## Install
 

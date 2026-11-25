@@ -26,7 +26,7 @@ Unit tests are for local behaviour, such as a parser or a fold. Behaviour that w
 | --- | --- |
 | CLI, headless | A plain shell run. Check the exit code. Check that stdout is clean when piped, with no escape sequences and no logs. |
 | TUI | A real kitty window, driven through its control socket. Read back the text and take screenshots. |
-| Desktop GUI | The computer-use skill for the desktop, either **xfce-computer-use** or **kde-computer-use**. Take screenshots and recordings. |
+| Desktop GUI | **linux-computer-use**. Take screenshots and recordings. |
 | Web | **agent-browser** or a real desktop browser. |
 | Daemon, server | A script that drives the real wire on a temporary home. |
 
