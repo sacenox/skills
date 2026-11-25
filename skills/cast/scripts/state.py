@@ -1,7 +1,9 @@
 import datetime
 import json
+import os
 import pathlib
 import re
+import tempfile
 
 
 def versions(root):
@@ -14,7 +16,10 @@ def read(path):
 
 def write(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2))
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.")
+    with os.fdopen(fd, "w") as f:
+        json.dump(data, f, indent=2)
+    os.replace(tmp, path)
 
 
 def latest(root):
