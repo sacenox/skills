@@ -35,11 +35,13 @@ Skills I use from other authors, installed with the [skills](https://skills.sh) 
 | show-me | [humanlayer/skills](https://github.com/humanlayer/skills) | Explaining a topic with diagrams, code-shape sketches, and small HTML pages |
 | agent-browser | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Driving a real Chrome from the shell: open pages, click, fill forms, take screenshots |
 | claudeweaver | [statico/claudeweaver](https://github.com/statico/claudeweaver) | A local kanban board over Markdown tickets, with a dev overlay that turns a Shift-click on the running app into a ticket |
+| gamedev (80 skills) | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Game feel, level design, procedural generation, RPG and roguelike numbers, and engine skills, each with a check to run |
 
 ```sh
 npx skills add humanlayer/skills --skill show-me -g
 npx skills add vercel-labs/agent-browser -g
 npx skills add statico/claudeweaver -g
+npx skills add gamedev-skills/awesome-gamedev-agent-skills -g
 ```
 
 Add a row and a line here when I start using another one.
