@@ -33,10 +33,12 @@ Skills I use from other authors, installed with the [skills](https://skills.sh) 
 | --- | --- | --- |
 | show-me | [humanlayer/skills](https://github.com/humanlayer/skills) | Explaining a topic with diagrams, code-shape sketches, and small HTML pages |
 | agent-browser | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Driving a real Chrome from the shell: open pages, click, fill forms, take screenshots |
+| claudeweaver | [statico/claudeweaver](https://github.com/statico/claudeweaver) | A local kanban board over Markdown tickets, with a dev overlay that turns a Shift-click on the running app into a ticket |
 
 ```sh
 npx skills add humanlayer/skills --skill show-me -g
 npx skills add vercel-labs/agent-browser -g
+npx skills add statico/claudeweaver -g
 ```
 
 Add a row and a line here when I start using another one.
