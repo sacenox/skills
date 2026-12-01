@@ -41,7 +41,7 @@ Two windows can share a title. Tell yours from the user's by `pid`.
 `scripts/key.py` focuses the window, then runs each step. A step is a combo or key name (`alt+o`, `ctrl+v`, `enter`, `space`, `down`), `click:X,Y` or `move:X,Y`, or text in lowercase letters, digits and spaces. Pass the uuid with its braces. Coordinates are global, so add the window's `x` and `y`:
 
 ```bash
-python3 ~/.claude/skills/linux-computer-use/scripts/key.py '{uuid}' click:1180,422 alt+o radio enter
+python3 <this skill>/scripts/key.py '{uuid}' click:1180,422 alt+o radio enter
 ```
 
 It stops if the window loses the focus before a step, so nothing lands in another window. It needs write access to `/dev/uinput` and `python-evdev`. It moves the user's real pointer, and each run takes the focus from them.
@@ -53,7 +53,7 @@ Count volume or list steps from a known state, and check the result in a screens
 The user keeps working, so the active window may be theirs by the time you capture. Focus yours in the same command, with no wait between. Read the image, and delete it at once if it shows anything but your window:
 
 ```bash
-python3 ~/.claude/skills/linux-computer-use/scripts/key.py '{uuid}' && spectacle --background --nonotify --activewindow --output /tmp/computer-use/shot.png
+python3 <this skill>/scripts/key.py '{uuid}' && spectacle --background --nonotify --activewindow --output /tmp/computer-use/shot.png
 ```
 
 Spectacle takes a moment after it returns: wait for the file, then read it.

@@ -1,13 +1,15 @@
 ---
 name: openrouter
-description: Call OpenRouter with the user's OPENROUTER_API_KEY to generate or edit images, or to run a one-shot prompt on a non-Claude model such as Gemini, GPT, DeepSeek, or Qwen. Use when the user asks for an image, an asset, a second opinion from another model family, or anything that names OpenRouter.
+description: Call OpenRouter with the user's OPENROUTER_API_KEY to run a one-shot prompt on another model family (such as GPT, Claude, DeepSeek, or Qwen), or to generate and edit images with non-Google models (such as Flux) or when no built-in image generator is available. Prefer an agent's built-in image generator when covered by the user's subscription (such as Antigravity's image-generator on Google AI Ultra).
 ---
 
 # Call OpenRouter with one script
 
 `scripts/openrouter.py` covers the whole job with the standard library: list models, ask a model, and make or edit images. Use it instead of writing `curl` calls. It reads `OPENROUTER_API_KEY` from the environment. Never print the key, and never pass it as an argument.
 
-Set `S` to the script in this skill's folder, such as `S=~/.claude/skills/openrouter/scripts/openrouter.py`.
+When your agent already has a built-in image generator covered by the user's subscription, such as Antigravity's `image-generator` subagent on Google AI Ultra, use that first for images. Reach for this script when you need a non-Google model (such as Flux, GPT, Claude, DeepSeek, or Qwen), a second opinion from another model family, or anything that names OpenRouter.
+
+Set `S` to `scripts/openrouter.py` inside this skill's folder.
 
 ## Pick the model from the live list
 
@@ -42,7 +44,7 @@ python3 -I $S image MODEL assets/mushroom-blue --ref assets/mushroom.jpg "make t
 
 - The second argument is the output path without an extension. The script adds the extension from the returned type and prints each path it wrote. With `n` above 1, the files are `NAME-1.ext`, `NAME-2.ext`, and so on.
 - `--ref FILE` sends an input image. Repeat it for several references.
-- Open the file with the Read tool to check the result before you show it to the user.
+- Read the image file to check the result before you show it to the user.
 
 ## Pass any other field with `--json`
 
