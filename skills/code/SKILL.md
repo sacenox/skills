@@ -49,6 +49,9 @@ No comments, ever. Comments drift from the code they describe, and nobody mainta
 
 - Trace the real data flow before you design anything.
 - Validate untrusted input once, at the narrowest boundary. Inside that boundary, keep the code plain-typed and free of re-checks.
+- Give a validated value its own type, so the compiler rejects the raw one. A `PhoneNumber` is not a `string`. Use a newtype, or a branded type in TypeScript.
+- Model state as a tagged union with one variant per valid state. Never a bag of flags and optional fields that can hold a combination the program can't be in.
+- Derive a type from its source and don't restate it. Take the row type from the query and the argument type from the function, so a change at the source reaches every use.
 - Surface errors as they are. Never mask, swallow, or summarize a provider error or a failed write. A persistence failure stops the operation.
 - An error message says what happened and what to do next, and names the thing that failed.
 
