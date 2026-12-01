@@ -8,7 +8,7 @@ description: xonecas's engineering rules for code in any language. Use when you 
 > Bugs, cyclomatic complexity, time complexity, and memory complexity all grow with the number of lines of code.
 > Less code, less complexity, fewer bugs.
 
-The repo's `AGENTS.md` or `CLAUDE.md` wins where it differs from this skill, except on comments, which have no exceptions. For per-language habits, read [references/languages.md](references/languages.md).
+The repo's `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` wins where it differs from this skill, except on comments, which have no exceptions. For per-language habits, read [references/languages.md](references/languages.md).
 
 ## Build only what is needed
 
@@ -39,6 +39,7 @@ No comments, ever. Comments drift from the code they describe, and nobody mainta
 ## Treat dependencies as a cost
 
 - Ask before you add a dependency.
+- Inspect a third-party dependency, package, or skill before installing or running it. Check its source, its license, and that it contains no shady code.
 - Reach for the standard library and the system's programs first: `git`, `ssh`, `curl`, `sqlite3`, and `qemu`. "The pieces that usually break are the ones we do not write."
 - Write a small thing by hand when that is less than the dependency. The projects hand-write a Myers diff, an SSE parser, argument parsing, and a Markdown renderer.
 - Pin exact versions, pin git dependencies to a revision, and pin the toolchain. Turn off default features you don't use.

@@ -26,9 +26,12 @@ Unit tests are for local behaviour, such as a parser or a fold. Behaviour that w
 | --- | --- |
 | CLI, headless | A plain shell run. Check the exit code. Check that stdout is clean when piped, with no escape sequences and no logs. |
 | TUI | A real kitty window, driven through its control socket. Read back the text and take screenshots. |
-| Desktop GUI | **linux-computer-use**. Take screenshots and recordings. |
-| Web | **agent-browser** or a real desktop browser. |
+| Desktop GUI | **linux-computer-use**. Take screenshots and recordings, and inspect them visually. |
+| Web | **agent-browser** or a real desktop browser. After a deploy, verify the real external HTTPS URL with clean cookies, not just localhost. |
+| Game, interactive | Prefer blind playtests by a cheap model (without showing the source code) over scripted happy-path harnesses when judging balance and feel. |
 | Daemon, server | A script that drives the real wire on a temporary home. |
+
+Read every screenshot yourself. A harness exiting 0 proves nothing about layout or visuals. Check narrow, desktop, and fullscreen viewports for text clipping, misaligned baselines, overlapping elements, 4-digit counters, and multi-paragraph text. Type and scroll while live updates stream in to catch focus or scroll resets.
 
 Keys such as Esc, Ctrl+C, and Ctrl+D are proven only in a real kitty window, because the kitty keyboard protocol sends different bytes than a plain terminal does.
 
@@ -43,7 +46,9 @@ For a kitty check:
 
 - Set `HOME` and `XDG_RUNTIME_DIR` to a temporary folder for the process under test. Keep the real `HOME` for `cargo`, and the real `XAUTHORITY` for X access.
 - Never check against the repo's own `tickets/`, an installed daemon, or the user's store.
-- If a check needs the user's login, as the `claude` binary does, run it in a throwaway project folder. Delete its transcripts afterwards.
+- Use a throwaway home for tests, not for work the user asked to build or update in place. Never start an unasked throwaway VM bake or rebuild when the user asked to bake or install the real artifact.
+- When the user says the work is already verified and asks to commit, commit without starting a new verification run.
+- If a check needs the user's login, such as a logged-in CLI, run it in a throwaway project folder. Delete its transcripts afterwards.
 - The user must be able to see a check you start, and to stop it. If they ask you to stop, stop at once.
 
 ## Walk it as a new user

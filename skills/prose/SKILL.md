@@ -86,13 +86,11 @@ Use this order, and drop any section that has nothing to say:
 
 ## Commit messages
 
-Follow the repo's log first. Run `git log --oneline -20` before your first commit.
-
-With no settled style, write the subject as one present-tense sentence that says what changed for the user. If a ticket exists, put its id at the end in parentheses:
+Use Conventional Commits by default: `type: short present-tense summary`, or `type(scope): summary`, with standard types (`feat`, `fix`, `refactor`, `docs`, `test`, `chore`). If a ticket exists, put its id at the end in parentheses. Run `git log --oneline -20` before your first commit and follow the repo if it already uses another settled style.
 
 ```
-A blocking ticket pauses its project until the user moves it on
-the Git tile can hide its list of files (1240)
+feat: pause project on blocking ticket until user moves it on
+fix(git): hide file list on the Git tile (1240)
 ```
 
 Leave the body out, or write one short prose paragraph with the numbers that matter. Don't use bullets.

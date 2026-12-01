@@ -38,6 +38,8 @@ Every project uses the same shape:
 - Monospace leads. Tools, TUIs, and even the irvc chat UI are monospace from top to bottom.
 - When a page needs more than one voice, use one superfamily, such as IBM Plex Mono with Plex Sans Condensed and Plex Serif, never unrelated families.
 - Use a few sizes and at most two weights. Build hierarchy from size, weight, and the grey ramp, not from capitals or letter spacing.
+- Use a 16px base font size for readable web and reply text, and scale from it.
+- Include settings for font family and font size. It is a baseline accessibility setting for every app.
 - Keep prose lines under about 80 to 100 characters. Render Markdown with good typography, tables, and diagrams.
 
 ## Surface and structure
@@ -46,6 +48,22 @@ Every project uses the same shape:
 - No gradients, no glass, and no blur. Shadows go only on something that truly floats.
 - Use small radii, from 0 to 4px.
 - Dense is good when it's legible. Prefer data-rich views, such as heat grids, stat tiles, and tables, over marketing whitespace.
+- Adapt layouts across narrow, desktop, fullscreen, and mobile viewports, and handle 4-digit counts and long text so columns and badges never break.
+
+## Cut the AI tells
+
+Each of these marks a screen as machine-made. Ship none of them.
+
+- A colored stripe on one edge of a card, a row, or a callout, such as a left border in the accent.
+- A tinted box around a note, a warning, or a status.
+- A pill or a badge around text that reads fine plain.
+- Emoji or sparkles as icons, in a heading, a button, or a label.
+- An icon set in a tinted circle or rounded square, and an icon in front of every label.
+- A small label above a heading, and a subtitle that restates the heading.
+- A row of matching cards, each with an icon, a title, and a blurb.
+- A centered hero with a headline, a subtitle, and two buttons.
+- A glow, a colored shadow, or a card that lifts or grows when the pointer is over it.
+- Purple, indigo, or neon anywhere.
 
 ## Data
 
@@ -100,3 +118,5 @@ Games are allowed to be rich, but the rules still come from a constraint.
 4. Is any number raw, or any piece of data shown twice?
 5. Can every action be reached by keyboard, with visible focus?
 6. Does each empty or failed state say what to do next?
+7. Does the layout hold across narrow, desktop, and fullscreen viewports, with 4-digit counters and multi-paragraph text?
+8. Does the screen show any AI tell?
