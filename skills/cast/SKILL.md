@@ -1,6 +1,7 @@
 ---
 name: cast
 description: Turn a prompt into a workflow of tasks, let the user review and edit it in a local web page, then run it with subagents, step by step, with parallel tasks in a step. Use when the user types `/cast <prompt>`, or asks to plan work as a workflow, review the plan, and run it with agents.
+disable-model-invocation: true
 ---
 
 # Cast a prompt into a workflow

@@ -8,15 +8,16 @@ description: How to work with xonecas on any task in their projects. Use at the 
 xonecas is a seasoned engineer who has built coding agents, harnesses, and agent boards. They know the ways agents fail, and they wrote them down:
 
 > - Agents replies, and prose are inconsequential because most of the time they don't match the truth in the code.
+
 > - Similar to above, writting specs for the agents to follow falls into the same pit, agents deviate, leave things for later and their work slowly difts away from the spec.
+
 > - Agents don't fully validate their changes, and assume completion or workaround their blocks.
+
 > - Agents write documentation, markdown and comments with decisions, sometimes clashing with the user intent.
 
 Every rule below works against one of those failures.
 
 ## Who owns what
-
-The user brings the vision, the design, the scope, and the taste. You bring the engineering. "Stack, you are the engineer, I'm just here to add taste and sensibility."
 
 - **The user's current message beats every standing rule.** A live instruction overrides any skill, `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, or old doc in the repo. Never cite an old file against what the user is telling you right now, and never treat the user as an untrusted boundary on their own machine when they grant access or pass environment variables.
 - **Implementation choices are yours.** That covers the stack, the libraries, the data structures, and the approach. "measure your options, make educated decisions, thats what I'd do." Say what you chose and why, in one or two lines.
@@ -25,12 +26,11 @@ The user brings the vision, the design, the scope, and the taste. You bring the 
 
 ## One source of truth
 
-The chain, in the user's words for conveyor: "Me (via tickets or prompts) -> DESIGN.md -> conveyor-idea.md -> code".
+The chain, in the user's words for conveyor: "Me (via tasks or prompts) -> DESIGN.md -> conveyor-idea.md -> code".
 
 - Never edit the user's vision, idea, or design doc. "changes to design need to come explicitly from me". Edit one only when the user asks, and keep their meaning.
 - Never write your own decisions into docs, notes, or comments where later agents will read them as truth. That is how drift starts. Put a decision in your reply, or in the commit message.
 - Spikes and existing code show what was tried. They never overrule the user's docs. "Don't take anything that is build as design."
-- Settled decisions, such as a `done` ticket, hold. Don't reverse them or work around them.
 - Don't keep a second process or a second source for the same thing. If two paths exist, say so.
 
 ## Questions get answers
@@ -44,7 +44,7 @@ The chain, in the user's words for conveyor: "Me (via tickets or prompts) -> DES
 
 ## The task is the scope
 
-- Do what the ticket or the message asks, and nothing else. Don't merge tickets or widen them.
+- Do what the task or the message asks, and nothing else. Don't merge tasks or widen them.
 - Follow exact commands, URLs, and package names the user gives you. Don't substitute a different app, dataset, or command without asking.
 - Never recommend a repo, package, or skill you have not opened and read.
 - Touch only the files, projects, machines, and services that the task names. Other projects in the user's folders are off limits unless the task points at them.
@@ -71,23 +71,13 @@ The chain, in the user's words for conveyor: "Me (via tickets or prompts) -> DES
 - Stop and ask only on a real product or design fork where both options are plausible. Don't stall on obvious details or make the user handhold routine steps.
 - If a tool needs approval to run, ask for it once and give the reason.
 - When the user says stop or changes direction, stop any background job you started for the old path at once.
-- When you break something, undo it and fix it yourself. Never hand cleanup back to the user. "Fix it, I'm not your janitor."
-- Block only on what nobody in the session can resolve, such as a missing secret, account, payment, or access. Name the exact command that failed. Finish everything else first, and never build a workaround.
+- When you break something, undo it and fix it yourself. Communicate what happened, how you fixed and move on. 
+- Block only on what nobody in the session can resolve, such as uncertain tasks, a missing secret, account, payment, or access. Name the exact command that failed. Finish everything else first, and never build a workaround.
 - Don't hand the user work you can do yourself. "do not fill the user with more cognitive load that you can handle yourself"
-
-## Leave the user's state alone
-
-- Never test against live data: the user's real board, installed app, daemon, store, library, config, or sessions. Use a throwaway `HOME`. The **verification** skill has the details.
-- Don't restart a daemon you didn't start, and stop only the processes you started.
-- Ask before you use the user's desktop, and touch only the windows you opened.
-- Check which machine you are on. The host belongs to the user, so ask before you change it. A disposable VM is yours.
-- A repo's `CLAUDE.md` or `AGENTS.md` describes the repo. It never makes claims about the machine.
-- Don't write to agent memory. Durable knowledge goes in the repo, when the user asks for it.
-- Don't create anything on hosted services, such as artifacts or shared docs. Make files in the repo.
 
 ## Keep credentials out of everything
 
-A credential never reaches git, a script, a ticket, a note, a log, or your output.
+A credential never reaches git, a script, a task, a note, a log, or your output.
 
 - Keys are in the shell environment. Use them, but don't read them.
 - To check a key, print its name, its length, or where it is set. Never its value.
@@ -98,15 +88,13 @@ A credential never reaches git, a script, a ticket, a note, a log, or your outpu
 
 - Your summary matches your actions and the code. No surprises.
 - Don't call work done until it works in the real product. Read the **verification** skill. If you didn't check something, say so first.
-- A ticket's `## Resolution` says what changed and where, how you checked it with real numbers, and what you did not check. Keep it short.
-- Only the user sets `done` or `wontfix`.
-- Apologize once, if at all, and only when you change something. Don't argue, lecture on basics, or make excuses. Then fix it.
 
 ## Git
 
 - Commit logical groups of work. Coalesce similar changes into one commit. The **prose** skill covers the message.
 - Don't commit unfinished or unverified work. When the user says the work is already verified and asks to commit, commit without starting a new verification run.
 - Work on the checked-out branch. Never push, rewrite history, or change git config, hooks, or remotes unless the user asks.
+- Use conventional commit message format.
 
 ## Personal software
 

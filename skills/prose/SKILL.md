@@ -18,7 +18,6 @@ Short, plain, and specific. State things as facts, get to the point, and stop. A
 - **Be honest about the state.** Write "Not verified:", "early", or "unverified" where it applies, and name what is left undone.
 - **Credit plainly, and up front.** "Rats copies the idea behind claudeweaver." "Go there instead of using this app."
 - **Keep humor dry and rare.** It belongs in a tagline, never in a technical section.
-- **Hold short, concrete opinions.** "Discord, Slack, and other chat and voice applications are expensive or gather user data."
 
 ## Sentences
 

@@ -18,7 +18,7 @@ A subagent's claim is not verified either. Subagents can do the bulk of the work
 
 No mock servers, fixture endpoints, replay files, fake terminals, pseudo-ttys, or stand-in agents. "They prove nothing."
 
-Unit tests are for local behaviour, such as a parser or a fold. Behaviour that would need a mock, a fake terminal, or a simulated third party gets a manual check instead. Some repos say not to add tests unless asked, and those repos win.
+Unit tests are for local behaviour, such as a parser or a fold. Behaviour that would need a mock, a fake terminal, or a simulated third party gets a manual check instead. 
 
 ## Check each surface its own way
 

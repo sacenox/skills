@@ -42,6 +42,7 @@ These habits come from the user's own repos. Follow the repo where it differs.
 - No state library and no router until the app proves it needs one.
 - TUIs have no framework: raw terminal handling, a hand-written editor, and incremental repaint.
 - Use `oxlint` and `oxfmt` where the repo has a lint step, and `tsc --noEmit` as the type gate.
+- Always prefer typescript over javascript.
 
 ## C
 
