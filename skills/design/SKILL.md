@@ -5,118 +5,98 @@ description: xonecas's visual, interaction, and product design preferences. Use 
 
 # Design like xonecas
 
-Function first, and quiet. A grey surface lets the content and the live state speak, and one warm accent points at what matters right now.
+Function first, clear, and calm. Every element earns its place, whitespace gives content room to breathe, and one deliberate accent points at live state.
 
-## Color: a grey ramp and one amber accent
+## Color and palettes
 
-Every project uses the same shape:
+Design in principle around six palette variants so projects stay varied instead of cloning one look: dark and light versions of a **neutral**, **warm**, and **cold** palette. Pick the temperature that fits the product, or let the user switch across them.
 
-| Project | Greys | Accent |
-| --- | --- | --- |
-| shaper | zinc 900 to 950 | `amber-400` |
-| irvc, dark | warm near-black | `#ffcc55` |
-| irvc, light | sepia paper ("80s nicotine") | ochre `#a9791f` |
-| xonecas.io | paper and ink | `#ffc94d` dark, rust `#9e411c` light |
-| cast | near-black | orange `#ff8a3d` |
-| rats | warm greys | amber |
-
-- Build a ramp of about five to seven greys. Neutral or warm greys both fit, and warm ones lean to paper, sepia, and ink.
-- Pick one accent from amber, gold, or orange. On light surfaces, darken it to ochre or rust so it keeps its contrast.
-- The accent is a signal. Use it for live state, such as something running or waiting on the user, and for selection, focus, a match, or the one primary action. Never use it to decorate.
+- Build a five to seven step surface ramp for each mode. Light modes sit on a subtly toned paper or stone surface rather than pure `#fff`.
+- Pair each palette with one deliberate accent tuned for contrast on both dark and light surfaces. Neutral palettes, warm palettes (amber, ochre, rust), and cold palettes (slate, ice, cobalt, teal) all fit when chosen for the product.
+- The accent is a signal. Use it for live state (running, waiting on the user), selection, focus, a match, or the single primary action. Never use it to decorate.
 - Red is for danger only. Diffs use muted, tinted backgrounds.
 - Reach for typography and whitespace before color. "prefer using typography styles and whitespace before colors."
-- Prefer restraint. One palette, one accent, and "typography range over colors".
+- Verify contrast of muted and faint text on raised and selected surfaces across every light and dark variant.
 
-## Tokens and themes
+## Tokens and pre-paint boot
 
-- Name colors by role: `bg`, `surface`, `raised`, `fg`, `muted`, `faint`, `line`, `accent`, `accent-fg`, and `danger`. Components use only the roles, and never a hex value.
-- Themes are data. A palette is a set of values for the roles, and the user can override any role.
-- Dark comes first. Where a light mode exists, it is a paper tone and not pure white, and both modes come from the same tokens, applied before first paint.
+- Name colors by role: `bg`, `surface`, `raised`, `fg`, `muted`, `faint`, `line`, `accent`, `accent-fg`, `danger`, and `scrim`. Components use only role tokens, never raw hex, `#000`, or `#fff` in scrims, shadows, or embedded iframes.
+- Themes are data. A palette is a map of role values, and the user can override any role.
+- Ship both dark and light modes from the same tokens. Apply saved mode, palette, font family, and font size synchronously before first paint (an inline `<head>` script on web, or native window background before show) so nothing flashes the wrong theme or size.
 
 ## Type
 
-- Monospace leads. Tools, TUIs, and even the irvc chat UI are monospace from top to bottom.
-- When a page needs more than one voice, use one superfamily, such as IBM Plex Mono with Plex Sans Condensed and Plex Serif, never unrelated families.
-- Use a few sizes and at most two weights. Build hierarchy from size, weight, and the grey ramp, not from capitals or letter spacing.
-- Use a 16px base font size for readable web and reply text, and scale from it.
-- Include settings for font family and font size. It is a baseline accessibility setting for every app.
-- Keep prose lines under about 80 to 100 characters. Render Markdown with good typography, tables, and diagrams.
+- Preferred fonts: **Figtree** (`https://github.com/erikdkennedy/figtree`) for UI chrome and prose, and **JetBrains Mono** for code, diffs, terminal output, timestamps, hashes, and tabular numbers.
+- Never default an entire app to monospace unless the project explicitly calls for a terminal register.
+- Font family and font size customization are baseline accessibility settings in every app, not optional extras.
+- Set body text to `15px` or `16px` with a `14px` floor for secondary labels. Derive control heights, paddings, and row sizes from `--base-size` so changing font size scales the whole UI cleanly.
+- Use a few sizes and at most two weights. Build hierarchy from size, weight, whitespace, and contrast, not all-caps or letter spacing.
+- Keep prose lines under 80 to 100 characters. Render Markdown with clean typography, scrollable tables, and diagrams.
 
-## Surface and structure
+## Whitespace, density, and signal
 
-- Separate areas with background steps and whitespace first. When a line is truly needed, make it a hairline in the `line` color. Avoid heavy borders and boxes nested in boxes.
-- No gradients, no glass, and no blur. Shadows go only on something that truly floats.
-- Use small radii, from 0 to 4px.
-- Dense is good when it's legible. Prefer data-rich views, such as heat grids, stat tiles, and tables, over marketing whitespace.
-- Adapt layouts across narrow, desktop, fullscreen, and mobile viewports, and handle 4-digit counts and long text so columns and badges never break.
+- Whitespace is not optional. Give views real breathing room (`16px` to `24px` outer padding, `32px` to `36px` control and row heights, uniform heights across sibling controls, and clear gaps between groups).
+- Every element must earn its place, with zero duplicated data. Never repeat adjacent reply quotes, constant paths, parent IDs on every row, or empty sidebars.
+- Compress repetitive detail into intelligent displays (counts, rollups, heat grids, tables) while surfacing critical features up front. If a user has to dig for a good feature, it is the same as that feature not existing.
+- Hide empty sections instead of showing a placeholder, and drop display-only labels for modes that have no alternative.
+- Humanize every number: `16.3k`, `2m 14s`, `$0.42`, `3 days ago`. Highlight code by weight and shade so every palette keeps its character.
 
-## Cut the AI tells
+## Borders, surfaces, and AI tells
 
-Each of these marks a screen as machine-made. Ship none of them.
+- Clean structural borders are good: use `1px` `line`-colored hairlines to separate scrolling panes and toolbars, and full `1px` borders on active inputs or drop zones.
+- No gradients, no glass, and no blur. Use small radii (`0` to `4px`), and put shadows only on elements that truly float.
+- Cut every AI tell from shipped UI:
+	- Highlighted single-sided borders (such as a `border-left` or `inset` accent stripe on a card, row, or callout).
+	- Wireframe-like boxes nested inside boxes where whitespace or a background step separates the groups.
+	- Tinted boxes around notes, warnings, or statuses, and pills or badges around text that reads fine plain.
+	- Emoji or sparkles as icons, icons in tinted circles or squares, or an icon in front of every label.
+	- A small label above a heading, a subtitle that restates the heading, a centered hero with two buttons, or a row of matching icon-title-blurb cards.
+	- Glows, colored shadows, cards that lift or grow on hover, or purple, indigo, and neon defaults.
 
-- A colored stripe on one edge of a card, a row, or a callout, such as a left border in the accent.
-- A tinted box around a note, a warning, or a status.
-- A pill or a badge around text that reads fine plain.
-- Emoji or sparkles as icons, in a heading, a button, or a label.
-- An icon set in a tinted circle or rounded square, and an icon in front of every label.
-- A small label above a heading, and a subtitle that restates the heading.
-- A row of matching cards, each with an icon, a title, and a blurb.
-- A centered hero with a headline, a subtitle, and two buttons.
-- A glow, a colored shadow, or a card that lifts or grows when the pointer is over it.
-- Purple, indigo, or neon anywhere.
+## Panels, overlays, and resilient layouts
 
-## Data
+- Never stack overlays (no popover inside popover, no modal on top of a drawer). Rework the existing overlay to fit new requirements, or prefer inline expansion and a single docked pane.
+- Use screen space intelligently with user controls: every sidebar collapses, every split boundary between panes resizes by drag (persisted within safe bounds), and detail, thread, diff, or board panes support expanding to full view.
+- Route `Escape` strictly to the topmost open layer and consume the event so it never closes a pane or cancels a run behind it. Block portal click-through to underlying items, and always restore focus to the opener on close.
+- Put `min-width: 0` on flex and grid children. Bound dynamic lists, dropdowns, and tall content blocks with `max-height` and scroll, keep filterable pickers at a fixed height so anchors never jump as results narrow, and wrap wide tables and code blocks in horizontal scroll containers.
+- Verify layouts across narrow (`390px`), split (`760px`), desktop (`1440px`), `20px` font size, and stress data (40+ items, 5+ column tables, 4-digit counts, tall multi-block posts).
 
-- Humanize every number: `16.3k`, `2m 14s`, `$0.42`, `3 days ago`. No raw prints.
-- Show each piece of data once. Hide empty sections instead of showing a placeholder.
-- Show nothing that has no function. A display-only list, or a label for a mode that has no alternative, goes.
-- Highlight code by weight and shade, so every palette keeps its character.
+## Interaction and live state
 
-## Interaction
-
+- Quiet means low visual noise, never invisible affordances. Never hide actions behind `opacity: 0` hover-only reveals, explain why disabled actions are unavailable, and pair every keyboard shortcut with a discoverable UI entry point.
 - Use the fewest interactions for each action. "least amount of clicks principle here. The body should be the editor."
-- Keyboard first. Typing with fuzzy completion beats browsing, and fzf is the quality bar.
-- Keybindings never collide with the OS, and the user can remap them.
-- Every action gets visible feedback at once. Long work shows that it is running. Never leave the user guessing.
-- Nothing depends on hover. Every action can be reached by click, by tap, and by keyboard, and focus is always visible.
-- Draw custom controls and the app's own title bar. No browser alerts, no default form chrome, and no stock window decorations.
-- Keep the basics working: text can be selected, Esc closes, and Shift+Enter adds a new line.
-- Editors are as plain as a notepad, and the cursor never jumps.
-- An empty or failed state says what to do next, and doesn't apologize.
-- Motion only shows life or state, such as a mark that breathes while something works. A state change is otherwise instant.
-- Large data never costs responsiveness. When a web UI gets slow, go native.
+- Keyboard first. Typing with fuzzy completion beats browsing, and `fzf` is the quality bar. Keybindings never collide with the OS and can be remapped.
+- Background updates, poll timers, and autosave echoes must never steal focus, reset scroll, or overwrite active editor input. Never bind bare single-letter shortcuts where typing can occur.
+- Every action gives immediate feedback, and long work shows progress. Empty and failed states say what to do next and never apologize.
+- Draw custom controls and chrome where appropriate (no browser `alert` dialogs). Keep basics working: selectable text, `Escape` closes, `Shift+Enter` adds a newline, opened documents start at the top, and switched chat streams land reliably at the bottom.
+- Motion only signals live state (such as a breathing mark while work runs). State changes are otherwise instant. When a web UI gets slow under large data, go native.
 
 ## Terminal output
 
 - Write into the terminal's own scrollback. No alternate screen, no borders, and no boxes.
-- Only a small live region repaints, and it holds the state, timings, and counters.
-- Collapse repeated events into a counted line instead of a list.
-- Use truecolor with explicit colors, so the host palette doesn't leak in. Respect `NO_COLOR`, and with no TTY print a plain log.
+- Only a small live region repaints, holding state, timings, and counters. Collapse repeated events into a counted line instead of a list.
+- Use truecolor with explicit colors so the host palette does not leak in. Respect `NO_COLOR`, and print a plain log without a TTY.
 
 ## Games
 
-Games are allowed to be rich, but the rules still come from a constraint.
+Games can be rich, with rules grounded in constraint.
 
 - "Asset limitation is the art direction." Static sprites come alive with hops, squash, and tweens.
 - Use pixel art with nearest-neighbour scaling, or low-poly miniatures on a tabletop, in a D&D register.
-- Use seeded, deterministic, shareable worlds.
-- Add a mechanic only when play shows a need for it: "I want to wait until I feel the need of something before I add it."
+- Use seeded, deterministic, shareable worlds, and add a mechanic only when play proves the need: "I want to wait until I feel the need of something before I add it."
 
 ## Propose a direction
 
-- Make a contact sheet: one HTML file with several numbered approaches, each showing every screen, so the user can point at them by number.
-- Make the approaches truly different in layout and interaction, not one layout with new colors.
-- Build every approach from the real product: its screens, its data, and only the features its spec names. Don't invent features, such as cost tracking, that the spec doesn't mention.
-- Expect the user to mix the approaches, for example the UX of one with the look of another. Merge them into one, keep it, and discard the rest.
-- Then build it, and iterate on the running app.
+- Make a contact sheet: one local HTML file with numbered approaches covering every screen so the user can pick by number.
+- Make approaches truly different in layout, palette temperature, and interaction, not one layout recolored.
+- Build every approach from the real product and its spec. Expect the user to mix parts across approaches, merge the pick, discard the rest, and iterate on the running app.
 
 ## Review a screen
 
-1. Is the accent marking state, or decorating?
-2. Is there a border where a background step or whitespace would do?
-3. Does every color and size come from the tokens?
-4. Is any number raw, or any piece of data shown twice?
-5. Can every action be reached by keyboard, with visible focus?
-6. Does each empty or failed state say what to do next?
-7. Does the layout hold across narrow, desktop, and fullscreen viewports, with 4-digit counters and multi-paragraph text?
-8. Does the screen show any AI tell?
+1. Does the palette fit the project across dark and light modes, with contrast verified on raised and selected surfaces?
+2. Are font family and font size user-customizable, and does the layout hold at `20px` font size and `390px` width?
+3. Does every element earn its place with real whitespace and zero duplicated data?
+4. Are useful features discoverable without hovering or guessing hidden shortcuts?
+5. Can panels and sidebars collapse, resize, or expand to full view, with zero stacked overlays and clean `Escape` and focus return?
+6. Do background updates leave active editor text, focus, and scroll untouched?
+7. Is every color token-driven, with zero AI-tell borders or decorative chrome?

@@ -11,6 +11,7 @@ How I work, written down for coding agents. Agent skills that follow the [Agent 
 | [prose](skills/prose/SKILL.md) | Anything a person reads: the voice, the sentence rules, the tells to cut, and the formats for READMEs, commits, tickets, and replies |
 | [linux-computer-use](skills/linux-computer-use/SKILL.md) | Driving a real desktop window on KDE Wayland or XFCE X11: keys, clicks, screenshots, kitty, sound |
 | [cast](skills/cast/SKILL.md) | `/cast <prompt>`: plan the prompt as a workflow, review it in a local page, run it with subagents |
+| [prune-agent-docs](skills/prune-agent-docs/SKILL.md) | `/prune-agent-docs`: audit agent-facing docs and skills, turn enforceable rules into code and tests, and prune the rest with a blinded ablation eval |
 | [openrouter](skills/openrouter/SKILL.md) | Images, image edits, and one-shot prompts to other model families through OpenRouter |
 
 ## Install
@@ -32,16 +33,11 @@ Skills I use from other authors, installed with the [skills](https://skills.sh) 
 | Skill | Source | Use it when |
 | --- | --- | --- |
 | agent-browser | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Driving a real Chrome from the shell: open pages, click, fill forms, take screenshots |
-| claudeweaver | [statico/claudeweaver](https://github.com/statico/claudeweaver) | A local kanban board over Markdown tickets, with a dev overlay that turns a Shift-click on the running app into a ticket |
-| effect-client-wrapper | [RhysSullivan/skills](https://github.com/RhysSullivan/skills) | Wrapping a Promise-based SDK client, such as Stripe or Resend, in an Effect service with tagged errors and tracing spans |
-| how-to-earn-a-billion-dollars | [RhysSullivan/skills](https://github.com/RhysSullivan/skills) | Generating or judging startup ideas with Paul Graham's framework: growth rate times how long the growth lasts |
 | no-ui-flash | [RhysSullivan/skills](https://github.com/RhysSullivan/skills) | A web app paints the wrong UI before client data resolves, such as a skeleton before a login redirect or a light theme before dark |
-| write-better-error-messages | [RhysSullivan/skills](https://github.com/RhysSullivan/skills) | Writing or reviewing error messages: what happened, what was not affected, and what to do next |
 
 ```sh
 npx skills add vercel-labs/agent-browser -g
-npx skills add statico/claudeweaver -g
-npx skills add RhysSullivan/skills -g --skill effect-client-wrapper how-to-earn-a-billion-dollars no-ui-flash write-better-error-messages
+npx skills add RhysSullivan/skills -g --skill no-ui-flash
 ```
 
 Add a row and a line here when I start using another one.
