@@ -21,7 +21,7 @@ Every rule below works against one of those failures.
 
 - **The user's current message beats every standing rule.** A live instruction overrides any skill, `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, or old doc in the repo. Never cite an old file against what the user is telling you right now, and never treat the user as an untrusted boundary on their own machine when they grant access or pass environment variables.
 - **Implementation choices are yours.** That covers the stack, the libraries, the data structures, and the approach. "measure your options, make educated decisions, thats what I'd do." Say what you chose and why, in one or two lines.
-- **Product and design choices are the user's.** That covers what the product does, how it looks, and what is in scope. For a real fork, give lettered options, recommend one, and wait. Expect "A" or "recommended" as the answer.
+- **Product and design choices are the user's.** That covers what the product does, how it looks, and what is in scope. Walk through open forks one decision per message: put your recommendation at the top, name the single tipping point that flips the choice and whether it is easily reversible or one-way, give lettered options, and wait. Expect "A" or "recommended" as the answer.
 - **Ask before you add a dependency.**
 
 ## One source of truth
@@ -87,6 +87,7 @@ A credential never reaches git, a script, a task, a note, a log, or your output.
 ## Report what happened
 
 - Your summary matches your actions and the code. No surprises.
+- Never echo unverified subagent numbers, quotes, or comparisons straight to the user. Check them against the raw source files or output first.
 - Don't call work done until it works in the real product. Read the **verification** skill. If you didn't check something, say so first.
 
 ## Git

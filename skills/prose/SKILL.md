@@ -104,6 +104,7 @@ Leave the body out, or write one short prose paragraph with the numbers that mat
 
 - Start with the result. No preamble, and no closing offer.
 - Show a table, a diagram, or a screenshot instead of a long paragraph.
+- Keep chat replies readable on a phone: use bold lines and blank lines instead of `###` headings or `---` rules, and never start a line with `#123` (write `PR #123` or `msg 123`).
 - Say what failed, with the output. Never claim work you didn't do.
 - Don't explain basics. The user is a senior engineer.
 

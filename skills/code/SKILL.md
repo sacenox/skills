@@ -16,7 +16,7 @@ The repo's `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` wins where it differs from t
 - Don't add modules, abstractions, traits, or options for later. Add them when the second use arrives.
 - No backups, compatibility layers, shims, feature flags for the old path, or workarounds unless the user asks. Replace the old code and delete it.
 - Copy first. If one of the user's projects already solved the problem, port it and then own it. Don't re-derive it.
-- Run cleanup passes: remove duplication, unused dependencies, and dead code. The logs show commits such as "slimming down on dependencies" and "drop siwc and mcp (unused)".
+- Run cleanup passes: remove duplication, unused dependencies, and dead code. On a cleanup pass, ask how to delete 40 to 50% of the code while keeping the exact same behavior. Reject cosmetic rewrites that only push complexity into a neighboring file. A clean pass with zero edits is a good result.
 
 ## Give each file one concern
 
@@ -52,6 +52,8 @@ No comments, ever. Comments drift from the code they describe, and nobody mainta
 - Give a validated value its own type, so the compiler rejects the raw one. A `PhoneNumber` is not a `string`. Use a newtype, or a branded type in TypeScript.
 - Model state as a tagged union with one variant per valid state. Never a bag of flags and optional fields that can hold a combination the program can't be in.
 - Derive a type from its source and don't restate it. Take the row type from the query and the argument type from the function, so a change at the source reaches every use.
+- Prefer declarative replacement over incremental mutation. When one owner holds the full state, set the whole value so retries are safe and half-applied states cannot exist. When concurrent writers contribute, send idempotent events.
+- Keep independent axes independent. Use one composable call shape with named options instead of sibling wrappers per combination or a trailing list of booleans.
 - Surface errors as they are. Never mask, swallow, or summarize a provider error or a failed write. A persistence failure stops the operation.
 - An error message says what happened and what to do next, and names the thing that failed.
 
@@ -87,5 +89,6 @@ No comments, ever. Comments drift from the code they describe, and nobody mainta
 "We are the maintainers of this codebase, treat it with care and attention to detail." This is not a toy.
 
 - Keep code formatted and lint-clean, with warnings as errors.
+- When auditing code, try to disprove each finding against real guards and tests before reporting it.
 - `scripts/verify`, or the repo's equivalent, is the gate for every change.
 - Then prove the change with the **verification** skill.
