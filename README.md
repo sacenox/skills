@@ -4,15 +4,11 @@ How I work, written down for coding agents. Agent skills that follow the [Agent 
 
 | Skill | Use it when |
 | --- | --- |
-| [working-agreement](skills/working-agreement/SKILL.md) | Any task: scope, decisions, blocking, live data, credentials, reporting, git |
-| [verification](skills/verification/SKILL.md) | Before calling anything done: the real binary, the real provider, a real window |
+| [working-agreement](skills/working-agreement/SKILL.md) | Any task: decisions, design docs, working style, git, and personal software |
+| [verification](skills/verification/SKILL.md) | Before calling anything done: the real binary, real provider, real window, and data isolation |
 | [code](skills/code/SKILL.md) | Writing or reviewing code: less code, one concern per file, config first, no comments |
 | [design](skills/design/SKILL.md) | Any UI: developer tools, TUIs, web apps, games, and how to propose a direction |
-| [prose](skills/prose/SKILL.md) | Anything a person reads: the voice, the sentence rules, the tells to cut, and the formats for READMEs, commits, tickets, and replies |
-| [linux-computer-use](skills/linux-computer-use/SKILL.md) | Driving a real desktop window on KDE Wayland or XFCE X11: keys, clicks, screenshots, kitty, sound |
 | [prune-agent-docs](skills/prune-agent-docs/SKILL.md) | `/prune-agent-docs`: audit agent-facing docs and skills, turn enforceable rules into code and tests, and prune the rest with a blinded ablation eval |
-| [openrouter](skills/openrouter/SKILL.md) | Images, image edits, and one-shot prompts to other model families through OpenRouter |
-| [first-principles](skills/first-principles/SKILL.md) | An apparent tool, API, or library limit needs first-principles investigation instead of a workaround |
 
 ## Install
 
@@ -24,7 +20,7 @@ ln -s "$PWD"/skills/* ~/.agents/skills/
 ln -s ~/.agents/skills ~/.claude/skills
 ```
 
-Edits apply live. `prose` replaces `technical-writing` and `unslop`, so remove those from `~/.agents/skills` first.
+Edits apply live.
 
 ## From skills.sh
 
@@ -33,11 +29,9 @@ Skills I use from other authors, installed with the [skills](https://skills.sh) 
 | Skill | Source | Use it when |
 | --- | --- | --- |
 | agent-browser | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Driving a real Chrome from the shell: open pages, click, fill forms, take screenshots |
-| no-ui-flash | [RhysSullivan/skills](https://github.com/RhysSullivan/skills) | A web app paints the wrong UI before client data resolves, such as a skeleton before a login redirect or a light theme before dark |
 
 ```sh
 npx skills add vercel-labs/agent-browser -g
-npx skills add RhysSullivan/skills -g --skill no-ui-flash
 ```
 
 Add a row and a line here when I start using another one.
