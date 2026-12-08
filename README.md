@@ -10,7 +10,6 @@ How I work, written down for coding agents. Agent skills that follow the [Agent 
 | [design](skills/design/SKILL.md) | Any UI: developer tools, TUIs, web apps, games, and how to propose a direction |
 | [prose](skills/prose/SKILL.md) | Anything a person reads: the voice, the sentence rules, the tells to cut, and the formats for READMEs, commits, tickets, and replies |
 | [linux-computer-use](skills/linux-computer-use/SKILL.md) | Driving a real desktop window on KDE Wayland or XFCE X11: keys, clicks, screenshots, kitty, sound |
-| [cast](skills/cast/SKILL.md) | `/cast <prompt>`: plan the prompt as a workflow, review it in a local page, run it with subagents |
 | [prune-agent-docs](skills/prune-agent-docs/SKILL.md) | `/prune-agent-docs`: audit agent-facing docs and skills, turn enforceable rules into code and tests, and prune the rest with a blinded ablation eval |
 | [openrouter](skills/openrouter/SKILL.md) | Images, image edits, and one-shot prompts to other model families through OpenRouter |
 | [first-principles](skills/first-principles/SKILL.md) | An apparent tool, API, or library limit needs first-principles investigation instead of a workaround |
