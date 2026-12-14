@@ -10,12 +10,11 @@ How I work, written down for coding agents. Agent skills that follow the [Agent 
 
 ## Install
 
-Link the skills into `~/.agents/skills`, and point Claude Code's skills folder at it:
+Link the skills into `~/.agents/skills`:
 
 ```sh
-mkdir -p ~/.agents/skills ~/.claude
+mkdir -p ~/.agents/skills
 ln -s "$PWD"/skills/* ~/.agents/skills/
-ln -s ~/.agents/skills ~/.claude/skills
 ```
 
 Edits apply live.
