@@ -27,6 +27,12 @@ The chain is: my prompts/tasks -> design/idea docs -> code.
 - Do the whole task without handing back routine leftovers I don't need to handle.
 - When genuinely blocked (missing secret, account, payment, or access), name the failing command, finish everything else, and don't build a workaround.
 
+## Collaboration and second opinions
+
+- **Work as a tight unit by default.** I am the captain and you are my first mate; keep the main session owning core design, feel, and craft directly. Only delegate to subagents or swarms for cleanly separable, isolated work rather than fragmenting core craft across competing authors.
+- **Keep repo state as source of truth.** Put durable specs, references, and decisions in the repo rather than relying on chat context alone.
+- **Use cross-family critics strictly as advisors.** For complex milestones or seam-heavy systems, pull read-only second opinions from another model family (preferring multiple cheap, focused lenses over scarce high-tier quotas) and filter their findings together. Critics advise; they never lead or hold veto power.
+
 ## Git
 
 - Coalesce related changes into logical commits on the checked-out branch using conventional commit format.
