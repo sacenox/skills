@@ -1,6 +1,6 @@
 ---
 name: working-agreement
-description: xonecas's collaboration and workflow preferences. Use when starting work in their projects, making product or design decisions, committing, or working on their personal software.
+description: xonecas's collaboration and workflow preferences. Use when starting work in their projects, reading design docs, committing, or working on their personal software.
 ---
 
 ## Source of truth
@@ -8,8 +8,8 @@ description: xonecas's collaboration and workflow preferences. Use when starting
 The chain is: my prompts/tasks -> design/idea docs -> code.
 
 - Never edit my vision, idea, or design docs unless I ask, and keep my meaning when you do.
-- Put your own decisions in your reply or the commit message, not in docs or notes where later sessions mistake them for my intent.
 - Existing code and spikes show what was tried; they never overrule my design docs.
+- Keep project context and decisions inside the repo so the repo is the memory layer, not session logs or local agent state.
 
 ## Git
 
@@ -21,6 +21,5 @@ The chain is: my prompts/tasks -> design/idea docs -> code.
 
 Most projects are for my own use on my own hardware.
 
-- Keep everything the app needs inside its repo rather than spread across local state.
 - Skip version ceremony unless asked ("Don't sweat the version numbers too much, it's for my own use.").
 - Linux first. Other platforms come later, when I decide.

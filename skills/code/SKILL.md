@@ -1,6 +1,6 @@
 ---
 name: code
-description: xonecas's engineering and code style preferences across languages. Use when writing, structuring, or refactoring code in their projects, or choosing dependencies, error handling, configuration, or storage.
+description: xonecas's engineering and code style preferences across languages. Use when writing, structuring, or refactoring code in their projects, or choosing dependencies, types, or error handling.
 ---
 
 # Write less code
@@ -21,7 +21,7 @@ description: xonecas's engineering and code style preferences across languages. 
 
 ## No comments
 
-- No comments in code, doc comments, file headers, scripts, Makefiles, or config files.
+- No comments in code, doc comments, file headers, scripts, Makefiles, or config files, except required executable or compiler/tool directives (such as shebangs or `//go:embed`). No other exceptions.
 - Let names and structure carry the meaning; put rationale in commit messages or `docs/` decision records.
 - Remove existing comments in files you touch.
 
