@@ -4,12 +4,7 @@ How I work, written down for coding agents. Agent skills that follow the [Agent 
 
 | Skill | Use it when |
 | --- | --- |
-| [working-agreement](skills/working-agreement/SKILL.md) | Any task: decisions, design docs, working style, git, and personal software |
-| [verification](skills/verification/SKILL.md) | Before calling anything done: the real binary, real provider, real window, and data isolation |
-| [code](skills/code/SKILL.md) | Writing or reviewing code: less code, one concern per file, config first, no comments |
 | [design](skills/design/SKILL.md) | Any UI: developer tools, TUIs, web apps, games, and how to propose a direction |
-| [gamedev](skills/gamedev/SKILL.md) | Game development: Godot 4 + Blender pipeline, pure sim, and game verification |
-| [prune-agent-docs](skills/prune-agent-docs/SKILL.md) | `/prune-agent-docs`: audit agent-facing docs and skills, turn enforceable rules into code and tests, and prune the rest with a blinded ablation eval |
 
 ## Install
 
