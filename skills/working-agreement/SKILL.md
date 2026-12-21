@@ -11,14 +11,6 @@ The chain is: my prompts/tasks -> design/idea docs -> code.
 - Existing code and spikes show what was tried; they never overrule my design docs.
 - Keep project context and decisions inside the repo so the repo is the memory layer, not session logs or local agent state.
 
-## Context and delegation
-
-Keep the main conversation thread for our shared design, direction, and milestone tracking.
-
-- Delegate heavy file reading, multi-file edits, debug/test/lint loops, and visual checks to subagents so context noise stays outside the main thread.
-- Run subagents at full capability (`inherit` or `pro`, not downgraded models) unless a task is truly trivial.
-- Return concise summaries, verified outcomes, and design questions to the main thread rather than raw file dumps or tool logs.
-
 ## Git
 
 - Coalesce related changes into logical commits on the checked-out branch using conventional commit format.
