@@ -4,10 +4,10 @@ How I work, written down for coding agents. Agent skills that follow the [Agent 
 
 | Skill | Use it when |
 | --- | --- |
-| [working-agreement](skills/working-agreement/SKILL.md) | Any task: source of truth, git, and personal software |
+| [working-agreement](skills/working-agreement/SKILL.md) | Any task: source of truth, git, third-party repos, and personal software |
 | [code](skills/code/SKILL.md) | Writing or reviewing code: less code, one concern per file, no comments, types and errors |
 | [design](skills/design/SKILL.md) | Any UI: developer tools, TUIs, CLIs, web apps, and visual or interaction craft |
-| [protect-context](skills/protect-context/SKILL.md) | User-invoked (`/protect-context`): delegate heavy reading, edits, test loops, and visual checks to full-capability subagents |
+| [sharpen](skills/sharpen/SKILL.md) | Deepening a rough prompt and learning the domain vocabulary behind it before acting |
 | [audio-and-video-production](skills/audio-and-video-production/SKILL.md) | Producing scored videos, animated shorts, stop-motion pieces, or motion demos with mastered audio, multi-anchor keyframes, AI video models, optional 3D blocking, and ffmpeg |
 
 ## Install
