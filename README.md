@@ -5,6 +5,7 @@ How I work, written down for coding agents. Agent skills that follow the [Agent 
 | Skill | Use it when |
 | --- | --- |
 | [working-agreement](skills/working-agreement/SKILL.md) | Any task: source of truth, git, third-party repos, and personal software |
+| [verification](skills/verification/SKILL.md) | Before calling anything done: the real binary, real provider, real window, and data isolation |
 | [code](skills/code/SKILL.md) | Writing or reviewing code: less code, one concern per file, no comments, types and errors |
 | [design](skills/design/SKILL.md) | Any UI: developer tools, TUIs, CLIs, web apps, and visual or interaction craft |
 | [sharpen](skills/sharpen/SKILL.md) | Deepening a rough prompt and learning the domain vocabulary behind it before acting |
