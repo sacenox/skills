@@ -8,6 +8,7 @@ How I work, written down for coding agents. Agent skills that follow the [Agent 
 | [code](skills/code/SKILL.md) | Writing or reviewing code: less code, one concern per file, no comments, types and errors |
 | [design](skills/design/SKILL.md) | Any UI: developer tools, TUIs, CLIs, web apps, and visual or interaction craft |
 | [sharpen](skills/sharpen/SKILL.md) | Deepening a rough prompt and learning the domain vocabulary behind it before acting |
+| [delegate](skills/delegate/SKILL.md) | Offloading multi-step, parallel, or review-loop work to a disposable orchestrator to protect the main session's context |
 | [audio-and-video-production](skills/audio-and-video-production/SKILL.md) | Producing scored videos, animated shorts, stop-motion pieces, or motion demos with mastered audio, multi-anchor keyframes, AI video models, optional 3D blocking, and ffmpeg |
 
 ## Install
