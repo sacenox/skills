@@ -21,6 +21,13 @@ mkdir -p ~/.agents/skills
 ln -s "$PWD"/skills/* ~/.agents/skills/
 ```
 
+Link the global rules in [.agents/AGENTS.md](.agents/AGENTS.md) for Claude Code and opencode:
+
+```sh
+ln -s "$PWD/.agents/AGENTS.md" ~/.claude/CLAUDE.md
+ln -s "$PWD/.agents/AGENTS.md" ~/.config/opencode/AGENTS.md
+```
+
 Edits apply live.
 
 ## From skills.sh
