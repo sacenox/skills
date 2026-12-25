@@ -1,6 +1,7 @@
 ---
 name: sharpen
 description: Deepen a rough prompt and teach the domain vocabulary behind it before acting. Use when I give vague feedback, lack the right words in an unfamiliar domain (such as game dev, 3D art, or rendering), or ask to sharpen, deepen, or teach me how to phrase a task.
+disable-model-invocation: true
 ---
 
 # Sharpen before acting

@@ -16,7 +16,7 @@ Function first, clear, and calm. Every element earns its place, whitespace gives
 
 ## Typography and density
 
-- Preferred fonts: **Figtree** (`https://github.com/erikdkennedy/figtree`) for UI chrome and prose, and **JetBrains Mono or the Plex variants** for code, diffs, terminal output, timestamps, hashes, and tabular numbers. Don't default a whole app to monospace unless it is terminal-themed.
+- Fonts in the style of: **Figtree** (`https://github.com/erikdkennedy/figtree`) for UI chrome and prose, and **JetBrains Mono or the Plex variants** for code, diffs, terminal output, timestamps, hashes, and tabular numbers. Don't default a whole app to monospace unless it is terminal-themed.
 - In shipped apps, make font family and base font size user-customizable (`15px` or `16px` body, `14px` secondary floor) so the UI scales cleanly.
 - Use a few sizes and at most two weights; avoid all-caps labels and letter-spacing hacks. Keep prose lines under 80 to 100 characters.
 - Give views real whitespace, zero duplicated data, and hide empty sections instead of showing placeholders. Compress repetitive detail into counts, rollups, or tables, and humanize numbers (`16.3k`, `2m 14s`, `$0.42`, `3 days ago`).
