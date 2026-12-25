@@ -2,47 +2,36 @@
 
 How I work, written down for coding agents. Agent skills that follow the [Agent Skills](https://agentskills.io/specification) spec, built from my repos, tickets, and commit history.
 
-| Skill | Use it when |
-| --- | --- |
-| [working-agreement](skills/working-agreement/SKILL.md) | Any task: source of truth, git, third-party repos, and personal software |
-| [verification](skills/verification/SKILL.md) | Before calling anything done: the real binary, real provider, real window, and data isolation |
-| [code](skills/code/SKILL.md) | Writing or reviewing code: less code, one concern per file, no comments, types and errors |
-| [design](skills/design/SKILL.md) | Any UI: developer tools, TUIs, CLIs, web apps, and visual or interaction craft |
-| [sharpen](skills/sharpen/SKILL.md) | Deepening a rough prompt and learning the domain vocabulary behind it before acting |
-| [delegate](skills/delegate/SKILL.md) | Offloading multi-step, parallel, or review-loop work to a disposable orchestrator to protect the main session's context |
-| [audio-and-video-production](skills/audio-and-video-production/SKILL.md) | Producing scored videos, animated shorts, stop-motion pieces, or motion demos with mastered audio, multi-anchor keyframes, AI video models, optional 3D blocking, and ffmpeg |
+Each folder in [skills](skills) is one skill. The `description` at the top of its `SKILL.md` says when to use it.
 
 ## Install
 
-Link the skills into `~/.agents/skills`:
+Link the skills into `~/.agents/skills`, and into `~/.claude/skills` for Claude Code:
 
 ```sh
-mkdir -p ~/.agents/skills
-ln -s "$PWD"/skills/* ~/.agents/skills/
+mkdir -p ~/.agents/skills ~/.claude/skills
+ln -sfn "$PWD"/skills/* ~/.agents/skills/
+ln -sfn "$PWD"/skills/* ~/.claude/skills/
 ```
 
-Link the global rules in [.agents/AGENTS.md](.agents/AGENTS.md) for Claude Code and opencode:
+Edits apply live. Run it again after adding a skill.
+
+The global rules live in my [dotfiles](https://github.com/sacenox/dotfiles).
+
+## Other authors
+
+Skills from other authors come from the [skills](https://skills.sh) CLI or each project's published skill payload:
 
 ```sh
-ln -s "$PWD/.agents/AGENTS.md" ~/.claude/CLAUDE.md
-ln -s "$PWD/.agents/AGENTS.md" ~/.config/opencode/AGENTS.md
+npx skills add <owner>/<repo> -g
+npx ffmpeg-skill --claude --codex
 ```
 
-Edits apply live.
+Installed alongside this repo:
 
-## From skills.sh
-
-Skills I use from other authors, installed with the [skills](https://skills.sh) CLI:
-
-| Skill | Source | Use it when |
-| --- | --- | --- |
-| agent-browser | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Driving a real Chrome from the shell: open pages, click, fill forms, take screenshots |
-
-```sh
-npx skills add vercel-labs/agent-browser -g
-```
-
-Add a row and a line here when I start using another one.
+- `ffmpeg-skill` from [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill)
+- `blood` from [anomalyco/blood](https://github.com/anomalyco/blood) (`skills/blood`)
+- `baku` and `baku-blood-hotload` from [anomalyco/baku](https://github.com/anomalyco/baku) (`.opencode/skills/`)
 
 ## Maintain
 
