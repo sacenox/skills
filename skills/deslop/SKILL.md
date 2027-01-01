@@ -1,6 +1,6 @@
 ---
 name: deslop
-description: Identify and remove AI slop across code diffs, tests, READMEs, docs, GitHub issues, PR descriptions, UIs, artifacts, and agent skills or prompts. Use before pushing, opening a PR or issue, publishing docs or public pages, or whenever asked to deslop, tighten, or audit output for LLM bloat, factual drift, or generic AI defaults. Do not use to override a project's visual design system (use `design`) or rewrite prose in E-Prime (use `e-prime`).
+description: Identify and remove AI slop across code diffs, tests, READMEs, docs, GitHub issues, PR descriptions, UIs, artifacts, and agent skills or prompts. Use before pushing, opening a PR or issue, publishing docs or public pages, or whenever asked to deslop, tighten, or audit output for LLM bloat, factual drift, or generic AI defaults. Do not use to override a project's visual design system (use `design`).
 ---
 
 # Deslop
