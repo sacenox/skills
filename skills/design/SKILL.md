@@ -1,35 +1,63 @@
 ---
 name: design
-description: xonecas's visual, interaction, and product design preferences for desktop GUIs, TUIs, CLIs, web apps, and other UIs
+description: xonecas's visual, interaction, atmosphere, and product design preferences across tools, spatial workspaces, showcase websites, and games
 ---
 
 # Design like xonecas
 
-Function first, clear, and calm. Every element earns its place, whitespace gives content room to breathe, and one deliberate accent points at live state. Apply the full theme, font-customization, and pane controls to shipped apps, not quick spikes or single-purpose tools.
+Low noise, clear hierarchy, generous whitespace, and unmistakable contemporary craft. Restraint in chrome is never an excuse for a flat, dated, or lifeless interface. Keep information density calm while pushing the medium (crisp tonal depth, purposeful motion, spatial canvases, WebGL/Canvas, diegetic UI, or native rendering) where the project calls for it.
 
-## Color and tokens
+## Visual Direction and Materiality
 
-- Vary projects across neutral, warm (amber, ochre, rust), and cold (slate, ice, cobalt, teal) palettes, each with dark and light modes and a 5 to 7 step surface ramp. Light modes sit on subtly toned paper or stone surfaces, not pure `#fff`.
-- Pair each palette with one deliberate accent strictly for signal (live state, selection, focus, match, or the single primary action), never decoration. Red is for danger only; diffs use muted tints.
-- Prefer typography and whitespace over color.
-- Name colors by role (`bg`, `surface`, `raised`, `fg`, `muted`, `faint`, `line`, `accent`, `accent-fg`, `danger`, `scrim`), keep themes as user-overridable data, and apply saved mode/theme/font settings before first paint so nothing flashes.
+- Favor grounded, tactile surfaces over sterile `#fff` light pages or generic blue-gray dark templates. Light modes sit on subtly toned paper, alabaster, or warm/cool stone; dark modes sit on deep charcoal, obsidian, or richly tinted dark surfaces with a 5 to 7 step surface ramp.
+- Vary palettes and moods widely across projects (neutral, warm earth/ochre/rust, cool slate/ice/cobalt/teal, crisp high-contrast editorial). Do not repeat one template across unrelated apps.
+- Pair each surface ramp with one deliberate accent strictly for signal (live state, selection, focus, active filter, or the single primary action), never scattered decoration. Red is for danger only; diffs use muted tints.
+- Build hierarchy through scale, proportion, spacing, contrast, and subtle tonal elevation rather than heavy box borders or loud color fills.
 
-## Typography and density
+## Match the Surface (Do Not Force Everything Into One Box)
 
-- Fonts in the style of: **Figtree** (`https://github.com/erikdkennedy/figtree`) for UI chrome and prose, and **JetBrains Mono or the Plex variants** for code, diffs, terminal output, timestamps, hashes, and tabular numbers. Don't default a whole app to monospace unless it is terminal-themed.
-- In shipped apps, make font family and base font size user-customizable (`15px` or `16px` body, `14px` secondary floor) so the UI scales cleanly.
-- Use a few sizes and at most two weights; avoid all-caps labels and letter-spacing hacks. Keep prose lines under 80 to 100 characters.
-- Give views real whitespace, zero duplicated data, and hide empty sections instead of showing placeholders. Compress repetitive detail into counts, rollups, or tables, and humanize numbers (`16.3k`, `2m 14s`, `$0.42`, `3 days ago`).
+Choose the visual and interaction register that fits what you are building:
 
-## Borders and visual AI tells to avoid
+### 1. Utility Tools, Editors, Chat, and TUIs
 
-- Use `1px` `line` hairlines structurally, small radii (`0` to `4px`), no gradients, glass, or blur, and shadows only on truly floating elements.
-- Avoid single-sided accent borders (`border-left` callouts), nested wireframe boxes, tinted boxes or pills around plain text, emoji/sparkles/icons-in-circles as chrome, eyebrow labels or subtitles repeating headings, centered heroes with two buttons, matching icon-title-blurb card grids, hover-lifting cards, glows, and purple/indigo/neon defaults.
+- Calm, focused chrome with crisp optical alignment, thin structural dividers where needed, and small radii (`2px` to `6px`).
+- Keyboard first with fast fuzzy command completion (`fzf` is the quality bar) and remappable, non-colliding bindings.
+- Shipped apps support dark and light modes, user-customizable font family and base size (`15px` or `16px` body, `14px` secondary floor), and theme tokens applied before first paint so nothing flashes.
 
-## Interaction and layout
+### 2. Spatial Workbenches and Dashboards
 
-- Quiet means low visual noise, never invisible affordances (no hover-only `opacity: 0` reveals; pair shortcuts with discoverable UI).
-- Fewest clicks ("The body should be the editor"). Keyboard first with fuzzy completion (`fzf` is the quality bar) and remappable, non-colliding bindings.
-- Never stack overlays. In shipped apps, let sidebars collapse, splits resize by drag, and detail/diff/thread panes expand to full view.
+- Dashboards are spatial workspaces, not flat static lists. Prefer an interactive canvas with floating or optionally tiled windows and panes per project or stream, where each window holds its own live context (tickets, PRs, logs, terminals, notes).
+- Let sidebars collapse, splits resize by drag, windows snap into tile layouts or expand to full view, and navigation run through a fast command palette.
+- Compress repetitive metadata into counts and clean status cues; never stack modals or bury real work under bloated KPI boxes.
+
+### 3. Flagship Websites, Portfolios, and Creative Web
+
+- Keep information density low and whitespace generous while pushing what the browser can do. A personal homepage or showcase should feel alive and contemporary, never like a static document.
+- Use visible, high-craft interactive touches where they serve the mood: WebGL or Canvas shaders, expressive reveal transitions, tactile scroll and pointer responsiveness, real product captures, and playable inline previews.
+
+### 4. Games and Interactive Art
+
+- Commit to a distinct physical world and diegetic UI matched to the game's art direction instead of bolting generic web HUD chrome onto stylized visuals.
+- Break up procedural repetition with variation in rotation, scale, weathering, and placement.
+
+## Typography, Density, and Motion
+
+- Name color tokens by role (`bg`, `surface`, `raised`, `fg`, `muted`, `faint`, `line`, `accent`, `accent-fg`, `danger`, `scrim`).
+- UI and prose: geometric humanist sans in the style of **Figtree** (`https://github.com/erikdkennedy/figtree`). Code, diffs, hashes, timestamps, paths, and tabular numbers: **JetBrains Mono** or **IBM Plex Mono**. Do not default an entire app to monospace unless it is terminal-themed.
+- Use a few sizes and at most two weights; avoid all-caps labels with wide letter-spacing hacks. Keep prose lines under 80 to 100 characters.
+- Zero duplicated data, hide empty sections instead of showing placeholder boxes, and humanize numbers (`16.3k`, `2m 14s`, `$0.42`, `3 days ago`).
+- Motion should feel responsive, tactile, and deliberate: crisp micro-interactions on state changes, and smooth, clearly visible reveals or spatial transitions (`250ms` to `600ms`) that never block interaction or feel sluggish. Always honor `prefers-reduced-motion: reduce`.
+
+## Visual AI Tells to Always Avoid
+
+These stay banned across every surface:
+
+- Generic dark-SaaS patina: purple/indigo/neon defaults, glassmorphism blur cards, ambient glow boxes, and decorative rainbow gradients.
+- Chrome clutter: single-sided accent borders (`border-left` callouts), nested wireframe boxes-inside-boxes, tinted pills around plain text, emoji/sparkle icons as chrome, eyebrow labels or subtitles repeating headings, centered heroes with two CTA buttons, matching icon-title-blurb card grids, and hover-lifting cards.
+- Quiet means low visual noise, never invisible controls (no hover-only `opacity: 0` reveals; pair shortcuts with discoverable UI).
 - Background updates and autosave echoes must never steal focus, reset scroll, or overwrite active input.
-- State changes are instant; motion only signals live work. Go native when a web UI gets slow under large data.
+
+## Verification
+
+- Always inspect rendered pixels at high resolution across desktop and mobile before calling visual work done. Check alignment, contrast, whitespace, and animation feel live in the browser or native window, never by code inspection alone.
+- Go native when a web UI gets slow under large data.
